@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./country.css";
 
-const Country = ({ country, handleVisitedCountries }) => {
+const Country = ({ country, handleVisitedCountries, handleVisitedFlag }) => {
   // console.log(country.area);
   const [visited, setVisited] = useState(false);
   const handleVisited = () => {
@@ -29,7 +29,13 @@ const Country = ({ country, handleVisitedCountries }) => {
       <button onClick={handleVisited}>
         {visited ? "Visited" : "Not Visited"}
       </button>
-      <button>Add Visited Flag</button>
+      <button
+        onClick={() => {
+          handleVisitedFlag(country.flags.flags.png);
+        }}
+      >
+        Add Visited Flag
+      </button>
     </div>
   );
 };
